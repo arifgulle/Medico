@@ -1,0 +1,30 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<h1>Détails du médicament</h1>
+
+<ul>
+    <li><strong>Nom :</strong> {{ medicament.nom }}</li>
+    <li><strong>RCP :</strong> {{ medicament.rcp|linebreaksbr }}</li>
+    <li><strong>État :</strong> {% if medicament.etat == "COMMERCIALISE" %} Commercialisé {% else %} Arrêt de commercialisation {% endif %} </li>
+    <li><strong>Nécessite une ordonnance :</strong> {% if medicament.necessite_ordonnance %} Oui {% else %} Non {% endif %} </li>
+</ul>
+
+<h2>Médicaments incompatibles</h2>
+{% if incompatibles %}
+    <ul>
+        {% for m in incompatibles %}
+            <li><a href="{% url 'detail_medicament' m.id %}" style="text-decoration: none; color: black;">{{ m.nom }}</a></li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Aucun médicament incompatible enregistré.</p>
+{% endif %}
+
+<a href="{% url 'liste_medicaments' %}" 
+   class="btn btn-primary" 
+   style="background-color: #9EEBCF; color: black; border: none; margin-top: 15px;">
+   Retour à la liste
+</a>
+{% endblock %}

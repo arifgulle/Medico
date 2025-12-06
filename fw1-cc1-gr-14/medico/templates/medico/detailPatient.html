@@ -1,0 +1,66 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+<h1>Détails du patient</h1>
+
+<ul>
+    <li><b>Nom :</b> {{ patient.nom }}</li>
+    <li><b>Prénom :</b> {{ patient.prenom }}</li>
+    <li><b>Genre :</b> {{ patient.genre }}</li>
+    <li><b>Âge :</b> {{ patient.age }} ans</li>
+    <li><b>Adresse :</b> {{ patient.adresse }}</li>
+    <li><b>Numéro de téléphone :</b> {{ patient.numtel }}</li>
+
+</ul>
+
+<a href="{% url 'transmettre_patient' patient.id %}" class="btn btn-primary"
+    style="background-color: #9EEBCF; color: black; border: none; margin-bottom: 15px;">
+    Transmettre ce patient
+</a>
+
+<h2>Traitements actifs</h2>
+{% if traitements_actifs %}
+<ul>
+    {% for item in traitements_actifs %}
+    <li>
+        <p><strong>Médicament :</strong> {{ item.traitement.medicament }}</p>
+        <p><strong>Quantité :</strong> {{ item.traitement.quantite }}</p>
+        <p><strong>Durée :</strong> {{ item.traitement.duree_jour }} jours</p>
+        <p><strong>Nombre de doses par jour :</strong> {{ item.traitement.nb_dose_par_jour }}</p>
+        <p><strong>Moment de la journée :</strong> {{ item.traitement.moment_journee }}</p>
+        <p><strong>Consultation associée :</strong> {{ item.consultation.description }} le {{ item.consultation.date|date:"d/m/Y" }}</p>
+        <p><strong>Fin prévue :</strong> {{ item.fin_traitement|date:"d/m/Y" }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Aucun traitement actif pour ce patient.</p>
+{% endif %}
+
+
+
+
+
+<h2>Consultations</h2>
+<a href="{% url 'new_consultation' %}" class="btn btn-primary"
+    style="background-color: #9EEBCF; color: black; border: none;">Ajouter une consultation</a>
+{% if consultations %}
+<ul>
+    {% for consultation in consultations %}
+    <li>
+        <p><strong>Description : {{ consultation.description }}</strong></p>
+        <p>Date : {{ consultation.date|date:"d/m/Y" }}</p>
+
+        <a href="{% url 'consultation' consultation.id %}" class="btn btn-primary"
+            style="background-color: #9EEBCF; color: black; border: none;">Voir</a>
+        <a href="{% url 'effacer_consultation' consultation.id %}?next={{ request.path }}" class="btn btn-primary"
+            style="background-color: #9EEBCF; color: black; border: none;">Effacer</a>
+        <a href="{% url 'changer_consultation' consultation.id %}" class="btn btn-primary"
+            style="background-color: #9EEBCF; color: black; border: none;">Modifier</a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Aucun consultation pour ce patient.</p>
+{% endif %}
+{% endblock %}

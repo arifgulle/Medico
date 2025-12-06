@@ -1,0 +1,18 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+    <h1>Voulez-vous vraiment effacer ce patient ?</h1>
+    <ul>
+        <li><b>Nom :</b> {{ patient.nom }}</li>
+        <li><b>Prénom :</b> {{ patient.prenom }}</li>
+        <li><b>Genre :</b> {{ patient.genre }}</li>
+        <li><b>Âge :</b> {{ patient.age }} ans</li>
+        <li><b>Adresse :</b> {{ patient.adresse }}</li>
+        <li><b>Numéro de téléphone :</b> {{ patient.numtel }}</li>
+    </ul>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Effacer</button>
+        <a href="{% url 'liste_patient' %}" class="btn btn-secondary">Annuler</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+<h1>Liste des medecins</h1>
+
+<table class=" table table - striped table -sm">
+
+    <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Genre</th>
+        <th>Adresse cabinet</th>
+        <th>Spécialité</th>
+    </tr>
+
+    {% for med in medecin %}
+    <tr>
+        <td>{{ med.nom }}</td>
+        <td>{{ med.prenom }}</td>
+        <td>{{ med.genre }}</td>
+        <td>{{ med.adresse_cabinet }}</td>
+        <td>{{ med.type_medecin }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+{% endblock %}

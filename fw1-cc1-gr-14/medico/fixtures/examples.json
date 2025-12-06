@@ -1,0 +1,146 @@
+[
+    {
+        "model": "medico.consultation",
+        "pk": 2,
+        "fields": {
+            "patient_nom": "Martin",
+            "patient_prenom": "Claire",
+            "patient_genre": "F",
+            "patient_age": 32,
+            "description": "Consultation annuelle",
+            "date": "2025-10-12"
+        }
+    }, 
+    {
+        "model": "medico.consultation",
+        "pk": 3,
+        "fields": {
+            "patient_nom": "Dubois",
+            "patient_prenom": "Marc",
+            "patient_genre": "M",
+            "patient_age": 45,
+            "description": "Maux de tête",
+            "date": "2025-11-05"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 4,
+        "fields": {
+            "patient_nom": "Lemoine",
+            "patient_prenom": "Sophie",
+            "patient_genre": "F",
+            "patient_age": 29,
+            "description": "covid",
+            "date": "2025-12-01"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 5,
+        "fields": {
+            "patient_nom": "Moreau",
+            "patient_prenom": "Julien",
+            "patient_genre": "M",
+            "patient_age": 8,
+            "description": "Varicelle",
+            "date": "2025-12-15"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 6,
+        "fields": {
+            "patient_nom": "Rousseau",
+            "patient_prenom": "Isabelle",
+            "patient_genre": "F",
+            "patient_age": 50,
+            "description": "Vaccin Tétanos",
+            "date": "2026-01-10"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 7,
+        "fields": {
+            "patient_nom": "Fournier",
+            "patient_prenom": "Antoine",
+            "patient_genre": "M",
+            "patient_age": 27,
+            "description": "Arret maladie pour grippe",
+            "date": "2026-01-20"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 8,
+        "fields": {
+            "patient_nom": "Blanc",
+            "patient_prenom": "Émilie",
+            "patient_genre": "F",
+            "patient_age": 34,
+            "description": "Certificat sportif",
+            "date": "2026-02-05"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 9,
+        "fields": {
+            "patient_nom": "Garnier",
+            "patient_prenom": "Lucas",
+            "patient_genre": "M",
+            "patient_age": 41,
+            "description": "Appendicite",
+            "date": "2026-02-18"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 10,
+        "fields": {
+            "patient_nom": "Chevalier",
+            "patient_prenom": "Nathalie",
+            "patient_genre": "F",
+            "patient_age": 36,
+            "description": "Allergies",
+            "date": "2026-03-03"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 11,
+        "fields": {
+            "patient_nom": "Mercier",
+            "patient_prenom": "David",
+            "patient_genre": "M",
+            "patient_age": 29,
+            "description": "Gastro-entérite",
+            "date": "2026-03-15"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 12,
+        "fields": {
+            "patient_nom": "Leroy",
+            "patient_prenom": "Caroline",
+            "patient_genre": "F",
+            "patient_age": 43,
+            "description": "Rhume",
+            "date": "2026-04-01"
+        }
+    },
+    {
+        "model": "medico.consultation",
+        "pk": 13,
+        "fields": {
+            "patient_nom": "Roux",
+            "patient_prenom": "Thomas",
+            "patient_genre": "M",
+            "patient_age": 35,
+            "description": "Diabète",
+            "date": "2026-04-12"
+        }
+    }
+]

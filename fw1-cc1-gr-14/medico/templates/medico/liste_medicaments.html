@@ -1,0 +1,34 @@
+{% extends "medico/main.html" %}
+{% block content %}
+<h1>Liste des médicaments</h1>
+
+<a href="{% url 'ajouter_medicament' %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none; margin-bottom: 15px;">Ajouter un nouveau médicament</a>
+
+{% if medicaments %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>État</th>
+            <th>Ordonnance requise</th>
+            <th>Médicaments incompatibles</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for med in medicaments %}
+        <tr>
+            <td>{{ med.nom }}</td>
+            <td>{{ med.get_etat_display }}</td>
+            <td>{% if med.necessite_ordonnance %}Oui{% else %}Non{% endif %}</td>
+            <td>{% if med.incompatibles.all %} {{ med.incompatibles.all|join:", " }} {% else %} Aucun {% endif %}</td>
+            <td><a href="{% url 'detail_medicament' med.id %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Voir</a></td>
+            <td><a href="{% url 'modifier_medicament' med.id %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Modifier</a></td>
+            <td><a href="{% url 'supprimer_medicament' med.id %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Supprimer</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Aucun médicament enregistré.</p>
+{% endif %}
+{% endblock %}

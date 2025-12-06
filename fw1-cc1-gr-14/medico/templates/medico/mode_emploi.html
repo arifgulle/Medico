@@ -1,0 +1,30 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Mode d'emploi{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1>Mode d'emploi de Medico</h1>
+  <p class="lead">Bienvenue sur Medico, votre outil de suivi médical sécurisé et intuitif.</p>
+
+  <hr>
+
+  <h3>Pour les médecins</h3>
+    <p>
+    vous pouvez créer un médicament, une consultation ou un patient depuis la barre de navigation du site. Vous pouvez accèder a la page détaillée d'un patient depuis la liste des patients.
+    Depuis cette page vous pouvez voir les traitements actifs du patient, voir les dernières consultations que vous avez eu avec ce patient ou transmettre le patient a un autre medecin.
+  </p>
+
+  <h3>Compatibilités médicamenteuses</h3>
+  <p>
+    Lors de la création d’un traitement, le système vérifie automatiquement si le médicament choisi
+    est compatible avec les traitements actifs du patient. En cas d’incompatibilité, une alerte s’affiche.
+  </p>
+
+  <h3>Sécurité</h3>
+  <p>
+    Chaque médecin ne peut voir que ses propres consultations et les patients associés à son compte. Il peut néanmoins voir tous les médicaments présents sur le site.
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<h1>Ajouter un médicament</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button button_type="submit" content="Ajouter le médicament" style="background-color: #9EEBCF; color: black; border: none;" %}
+    <a href="{% url 'liste_medicaments' %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Annuler</a>
+</form>
+{% endblock %}

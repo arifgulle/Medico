@@ -1,0 +1,23 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<h2>Transmettre le patient {{ patient.prenom }} {{ patient.nom }}</h2>
+
+<form action="{% url 'transmettre_patient' patient.id %}" method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label for="medecin" class="form-label">Sélectionner le médecin à qui transmettre :</label>
+        <select name="medecin" id="medecin" class="form-select">
+            {% for medecin in autres_medecins %}
+                <option value="{{ medecin.id }}">{{ medecin.prenom }} {{ medecin.nom }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    {% bootstrap_button button_type="submit" content="Transmettre" style="background-color: #9EEBCF; color: black; border: none;" %}
+    <a href="{% url 'patient' patient.id %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Annuler</a>
+</form>
+
+{% endblock %}

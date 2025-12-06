@@ -1,0 +1,15 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+<form action="{% if form.instance.id %}{% url 'changer_consultation' form.instance.id %}{% else %}{% url 'new_consultation' %}{% endif %}" method="post">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+
+    <div class="d-flex gap-2">
+        {% bootstrap_button content="Ajouter un nouveau patient" href=ajouter_patient_url style="background-color: #9EEBCF; color: black; border: none;" %}
+        {% bootstrap_button button_type="submit" content=button_label style="background-color: #9EEBCF; color: black; border: none;" %}
+    </div>
+</form>
+
+{% endblock %}
+

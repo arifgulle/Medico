@@ -1,0 +1,19 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+    <h1>Voulez-vous vraiment effacer ce traitement ?</h1>
+    <ul>
+        <li><b>Médicament :</b> {{ traitement.medicament }}</li>
+        <li><b>Quantité :</b> {{ traitement.quantite }}</li>
+        <li><b>Contenant :</b> {{ traitement.contenant }}</li>
+        <li><b>Durée en jours :</b> {{ traitement.duree_jour }} jours</li>
+        <li><b>Nombre de doses par jour :</b> {{ traitement.nb_dose_par_jour }}</li>
+        <li><b>Heure de prise du médicament :</b> {{ traitement.moment_journee }}</li>
+    </ul>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" name="delete" class="btn btn-danger">Effacer</button>
+        <a href="{% url 'consultation' traitement.consultation.id %}" class="btn btn-secondary">Annuler</a>
+    </form>
+{% endblock %}

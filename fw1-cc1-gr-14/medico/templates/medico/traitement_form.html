@@ -1,0 +1,11 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+<form action="{% if form.instance.id %} {% url 'modifier_traitement' form.instance.id %} {% else %} {% url 'nouveau_traitement' consultation.id %} {% endif %}" method="post">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button button_type="submit" content=button_label style="background-color: #9EEBCF; color: black; border: none;" %}
+    <a href="{% url cancel_url consultation.id %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Annuler</a>
+</form>
+
+{% endblock %}

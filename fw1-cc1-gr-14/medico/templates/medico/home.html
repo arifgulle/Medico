@@ -1,0 +1,21 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+  <h1 class="mb-4">Bienvenue sur <span style="color:#1c7c5c;">Medico</span></h1>
+  <p class="lead mb-5"> l'application de gestion dédiée aux professionnels de santé</p>
+
+  <img src="{% static 'medico/images/accueil.jpg' %}" alt="Image d'accueil" class="img-fluid rounded shadow" style="max-width: 60%; border: 3px solid #9EEBCF;">
+
+  <div class="mt-5">
+    {% if user.is_authenticated %}
+    <a href="{% url 'liste_consultations' %}" class="btn btn-lg btn-primary me-3" style="background-color: #9EEBCF; color: black; border: none;"> Accéder à mes consultations</a>
+    <a href="{% url 'mode_emploi' %}" class="btn btn-lg btn-primary me-3" style="background-color: #9EEBCF; color: black; border: none;">mode d'emploi du site</a>
+    {% else %}
+    <a href="{% url 'login' %}" class="btn btn-lg btn-primary" style="background-color: #9EEBCF; color: black; border: none;"> Se connecter</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

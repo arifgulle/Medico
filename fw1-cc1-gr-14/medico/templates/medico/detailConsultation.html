@@ -1,0 +1,40 @@
+{% extends "medico/main.html" %}
+{% load django_bootstrap5 %}
+{% block content %}
+    <h1>Détails de la consultation n°{{ consultation.id }}</h1>
+
+    <ul>
+        <li><b>Nom :</b> {{ consultation.patient.nom }}</li>
+        <li><b>Prénom :</b> {{ consultation.patient.prenom }}</li>
+        <li><b>Genre :</b> {{ consultation.patient.genre }}</li>
+        <li><b>Âge :</b> {{ consultation.patient.age }} ans</li>
+        <li><b>Description :</b> {{ consultation.description }}</li>
+        <li><b>Date :</b> {{ consultation.date|date:"d/m/Y" }}</li>
+        <li><b>Medecin :</b> {{ consultation.medecin.nom }} {{ consultation.medecin.prenom }}</li>
+    </ul>
+
+<a href="{% url 'effacer_consultation' consultation.id %}?next={{ request.path }}" class="btn btn-danger">Effacer</a>
+<a href="{% url 'changer_consultation' consultation.id %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Editer </a>
+
+<h2>Traitements</h2>
+<a href="{% url 'nouveau_traitement' consultation.id %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Ajouter un traitement</a>
+{% if traitements %}
+<ul>
+    {% for traitement in traitements %}
+    <li>
+        <p><strong>médicament : {{ traitement.medicament }}</strong></p>
+        <p>quantité prescrite : {{ traitement.quantite }}</p>
+        <p>contenant : {{ traitement.contenant }}</p>
+        <p>durée du traitement en jours : {{ traitement.duree_jour }}</p>
+        <p>nombre de doses par jour : {{ traitement.nb_dose_par_jour }}</p>
+        <p>heure de prise du médicament : {{ traitement.moment_journee }}</p>
+
+        <a href="{% url 'supprimer_traitement' traitement.id %}" class="btn btn-danger">Effacer</a>
+        <a href="{% url 'modifier_traitement' traitement.id %}" class="btn btn-primary" style="background-color: #9EEBCF; color: black; border: none;">Modifier</a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Aucun traitement pour ce patient.</p>
+{% endif %}
+{% endblock %}
